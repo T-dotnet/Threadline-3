@@ -132,39 +132,45 @@ function AppContent() {
         />
       )}
 
-      <main className="px-6 md:px-[60px] pb-8 mt-8 max-w-[1500px] mx-auto">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Routes location={location}>
-              <Route path="/" element={<Navigate to="/clients" replace />} />
-              <Route path="/playground" element={<StyleGuide />} />
-              <Route path="/conditions" element={
-                <ConditionList
-                  conditions={conditions}
-                  onCreateCondition={handleCreateCondition}
-                  onRowClick={(row) => navigate(`/conditions/${row.id}`)}
-                />
-              } />
-              <Route path="/conditions/:id" element={<ConditionDetailWrapper conditions={conditions} />} />
-              
-              {/* Feature Modules */}
-              <Route path="/clients/*" element={<ThreadlineModule type="clients" onGuidelinesClick={() => navigate('/conditions')} />} />
-              <Route path="/patients/*" element={<ThreadlineModule type="patients" onGuidelinesClick={() => navigate('/conditions')} />} />
-              <Route path="/sessions/*" element={<ThreadlineModule type="sessions" onGuidelinesClick={() => navigate('/conditions')} />} />
-              <Route path="/assessments/*" element={<ThreadlineModule type="assessments" onGuidelinesClick={() => navigate('/conditions')} />} />
-              <Route path="/documents/*" element={<ThreadlineModule type="documents" onGuidelinesClick={() => navigate('/conditions')} />} />
-              <Route path="/resources/*" element={<ThreadlineModule type="resources" onGuidelinesClick={() => navigate('/conditions')} />} />
-              <Route path="/users/*" element={<ThreadlineModule type="users" onGuidelinesClick={() => navigate('/conditions')} />} />
-            </Routes>
-          </motion.div>
-        </AnimatePresence>
-      </main>
+      {/* Playground gets full-screen treatment; other routes get the standard container */}
+      {isPlayground ? (
+        <Routes location={location}>
+          <Route path="/playground" element={<StyleGuide />} />
+        </Routes>
+      ) : (
+        <main className="px-6 md:px-[60px] pb-8 mt-8 max-w-[1500px] mx-auto">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.2 }}
+            >
+              <Routes location={location}>
+                <Route path="/" element={<Navigate to="/clients" replace />} />
+                <Route path="/conditions" element={
+                  <ConditionList
+                    conditions={conditions}
+                    onCreateCondition={handleCreateCondition}
+                    onRowClick={(row) => navigate(`/conditions/${row.id}`)}
+                  />
+                } />
+                <Route path="/conditions/:id" element={<ConditionDetailWrapper conditions={conditions} />} />
+
+                {/* Feature Modules */}
+                <Route path="/clients/*" element={<ThreadlineModule type="clients" onGuidelinesClick={() => navigate('/conditions')} />} />
+                <Route path="/patients/*" element={<ThreadlineModule type="patients" onGuidelinesClick={() => navigate('/conditions')} />} />
+                <Route path="/sessions/*" element={<ThreadlineModule type="sessions" onGuidelinesClick={() => navigate('/conditions')} />} />
+                <Route path="/assessments/*" element={<ThreadlineModule type="assessments" onGuidelinesClick={() => navigate('/conditions')} />} />
+                <Route path="/documents/*" element={<ThreadlineModule type="documents" onGuidelinesClick={() => navigate('/conditions')} />} />
+                <Route path="/resources/*" element={<ThreadlineModule type="resources" onGuidelinesClick={() => navigate('/conditions')} />} />
+                <Route path="/users/*" element={<ThreadlineModule type="users" onGuidelinesClick={() => navigate('/conditions')} />} />
+              </Routes>
+            </motion.div>
+          </AnimatePresence>
+        </main>
+      )}
 
       <DebugMenu 
         isDebugMinimized={isDebugMinimized}
